@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap');
+
+@layer base {
+  body {
+    @apply bg-climate-bg text-gray-100 font-sans selection:bg-blue-500/30 selection:text-white;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-gray-900/40 backdrop-blur-xl border border-white/10 rounded-4xl;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 px-6 py-4 rounded-2xl transition-all duration-300 font-medium;
+  }
+
+  .nav-active {
+    @apply bg-blue-600 text-white shadow-lg shadow-blue-500/20;
+  }
+
+  .nav-inactive {
+    @apply text-gray-400 hover:bg-white/5 hover:text-gray-100;
+  }
+
+  .stat-card {
+    @apply p-8 glass-card border-none bg-gradient-to-br from-white/[0.03] to-transparent;
+  }
+}
+
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-white/10 rounded-full hover:bg-white/20;
+}
+
+/* Animations */
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.glow-blue {
+  box-shadow: 0 0 40px -10px rgba(59, 130, 246, 0.5);
+}
+
+#root {
+  display: block;
+  width: 100%;
+  margin: 0;
+  text-align: left;
+}
+
+
